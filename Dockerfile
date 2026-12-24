@@ -127,7 +127,8 @@ ARG BUILD_FROM
 # hadolint ignore=DL3019
 RUN \
     --mount=type=cache,target=/etc/apk/cache,sharing=locked,id=apk-cache-${BUILD_FROM} \
-    apk add \
+    apk upgrade \
+    && apk add \
         bluez \
         bluez-deprecated \
         bluez-libs \
