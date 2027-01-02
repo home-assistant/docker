@@ -153,7 +153,10 @@ RUN \
         pianobar \
         popt \
         pulseaudio-alsa \
-        socat
+        socat \
+    && if [ "$(apk --print-arch)" = "x86_64" ]; then \
+        apk add intel-media-driver; \
+    fi
 
 RUN \
     --mount=type=bind,src=./requirements.txt,dst=/tmp/requirements.txt \
